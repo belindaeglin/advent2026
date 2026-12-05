@@ -1,7 +1,7 @@
 import collections
+import heapq
 import math
 from operator import itemgetter
-import heapq
 
 
 class MoreCounter(collections.Counter):
@@ -29,14 +29,11 @@ def part1(filename) -> int:
             int(y)
             for y in [
                 x[0]
-                for x in (
-                    MoreCounter(open(filename).read().split("\n")).most_common(
-                        3
-                    )
-                )
+                for x in (MoreCounter(open(filename).read().split("\n")).most_common(3))
             ]
         ]
     )
+
 
 def part2(filename) -> int:
     return math.prod(
@@ -45,13 +42,12 @@ def part2(filename) -> int:
             for y in [
                 x[0]
                 for x in (
-                    MoreCounter(open(filename).read().split("\n")).least_common(
-                        3
-                    )
+                    MoreCounter(open(filename).read().split("\n")).least_common(3)
                 )
             ]
         ]
     )
+
 
 if __name__ == "__main__":
     assert part1("day1test.txt") == 186276
